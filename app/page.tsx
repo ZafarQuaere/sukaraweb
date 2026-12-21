@@ -16,16 +16,27 @@ const jsonLd = {
   url: site.url,
   logo: `${site.url}/brand/logo.png`,
   foundingDate: site.founded,
-  email: site.email,
+  email: site.emails,
+  telephone: site.phones.map((phone) => phone.display),
+  faxNumber: site.fax,
   description: site.description,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: site.address.street,
-    addressLocality: site.address.city,
-    addressRegion: site.address.region,
-    postalCode: site.address.postalCode,
-    addressCountry: "IN",
-  },
+  address: [
+    {
+      "@type": "PostalAddress",
+      streetAddress: site.address.street,
+      addressLocality: site.address.city,
+      addressRegion: site.address.region,
+      postalCode: site.address.postalCode,
+      addressCountry: "IN",
+    },
+    {
+      "@type": "PostalAddress",
+      streetAddress: site.londonOffice.street,
+      addressLocality: site.londonOffice.city,
+      postalCode: site.londonOffice.postalCode,
+      addressCountry: "GB",
+    },
+  ],
 };
 
 export default function Home() {

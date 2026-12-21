@@ -1,9 +1,13 @@
-import { site } from "@/lib/site";
+import { formatAddress, site } from "@/lib/site";
 import { InquiryForm } from "./inquiry-form";
 import { Reveal } from "./reveal";
 
+const linkClass =
+  "text-ink underline decoration-line underline-offset-4 hover:text-red";
+
 export function Contact() {
-  const address = `${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}, ${site.address.country}`;
+  const factoryAddress = formatAddress(site.address);
+  const londonAddress = formatAddress(site.londonOffice);
 
   return (
     <section id="contact" className="px-5 py-24 sm:px-8 sm:py-28">
@@ -17,15 +21,40 @@ export function Contact() {
           <dl className="mt-8 space-y-5">
             <div>
               <dt className="small-copy text-muted">Email</dt>
-              <dd className="mt-1">
-                <a className="text-ink underline decoration-line underline-offset-4 hover:text-red" href={`mailto:${site.email}`}>
-                  {site.email}
-                </a>
+              <dd className="mt-1 space-y-1">
+                {site.emails.map((email) => (
+                  <a key={email} className={`block ${linkClass}`} href={`mailto:${email}`}>
+                    {email}
+                  </a>
+                ))}
               </dd>
             </div>
             <div>
               <dt className="small-copy text-muted">Studio and factory</dt>
-              <dd className="mt-1 max-w-sm text-ink">{address}</dd>
+              <dd className="mt-1 max-w-sm text-ink">{factoryAddress}</dd>
+            </div>
+            <div>
+              <dt className="small-copy text-muted">Office numbers</dt>
+              <dd className="mt-1 space-y-1">
+                {site.phones.map((phone) => (
+                  <a key={phone.href} className={`block ${linkClass}`} href={phone.href}>
+                    {phone.display}
+                  </a>
+                ))}
+              </dd>
+            </div>
+            <div>
+              <dt className="small-copy text-muted">Fax</dt>
+              <dd className="mt-1 text-ink">{site.fax}</dd>
+            </div>
+            <div>
+              <dt className="small-copy text-muted">London operations office</dt>
+              <dd className="mt-1 max-w-sm text-ink">{londonAddress}</dd>
+              <dd className="mt-1">
+                <a className={linkClass} href={site.londonOffice.phone.href}>
+                  {site.londonOffice.phone.display}
+                </a>
+              </dd>
             </div>
           </dl>
         </Reveal>

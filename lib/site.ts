@@ -3,6 +3,7 @@ export const site = {
   legalName: "Sukara",
   url: "https://sukara.eu",
   email: "info@sukara.eu",
+  emails: ["info@sukara.eu", "info@sukara.co.uk"],
   founded: "1985",
   description:
     "Sukara designs and manufactures babywear, childrenswear, ladieswear, and sportswear for brands that need a dependable production partner.",
@@ -13,7 +14,32 @@ export const site = {
     postalCode: "121001",
     country: "India",
   },
+  phones: [
+    { display: "+91 95129 4113197", href: "tel:+91951294113197" },
+    { display: "+91 95129 4113198", href: "tel:+91951294113198" },
+    { display: "+91 95129 4113199", href: "tel:+91951294113199" },
+  ],
+  fax: "+91 129 4113989",
+  londonOffice: {
+    street: "10 Mentone Mansions, 368 Fulham Road",
+    city: "Chelsea, London",
+    postalCode: "SW10 9UX",
+    country: "United Kingdom",
+    phone: { display: "+44 (0)20 7096 0911", href: "tel:+442070960911" },
+  },
 } as const;
+
+export function formatAddress(address: {
+  street: string;
+  city: string;
+  region?: string;
+  postalCode: string;
+  country: string;
+}) {
+  return [address.street, address.city, address.region, address.postalCode, address.country]
+    .filter(Boolean)
+    .join(", ");
+}
 
 export const navItems = [
   { href: "#collections", label: "Collections" },

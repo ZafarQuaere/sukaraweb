@@ -8,14 +8,16 @@ export function Heritage() {
         <Reveal className="lg:col-span-6">
           <h2 className="section-heading">A manufacturer since 1985</h2>
           <p className="body-copy mt-5">
-            Rahul Juneja founded Sukara near Delhi in 1985. The company grew as a
-            maker of fashion garments for European buyers, with a lasting focus
-            on childrenswear, ladieswear, and sportswear.
+            Rahul Juneja founded Sukara in 1985 with five tailors in a small
+            factory near Delhi. The company grew as a maker of fashion garments
+            for European buyers, with a lasting focus on childrenswear,
+            ladieswear, and sportswear.
           </p>
           <p className="body-copy mt-4">
-            That heritage still shapes the work: design support, careful fabric
-            choice, and manufacturing that treats a sample as a promise for the
-            full collection.
+            In-house and European designers, together with fashion stylists who
+            research fabrics and designs, still shape the work. The aim remains
+            the same: client satisfaction, designs that can be made well, and
+            quality assurance from sample through to the full collection.
           </p>
           <div className="mt-8 rounded-[1.4rem] border border-line bg-paper px-5 pt-4 pb-5 sm:px-6">
             <div className="flex items-center justify-between gap-3">

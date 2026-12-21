@@ -33,11 +33,18 @@ export function SiteFooter() {
           ))}
         </nav>
       </div>
-      <div className="mx-auto mt-10 flex max-w-7xl flex-col gap-2 border-t border-white/10 pt-6 text-[0.95rem] text-white/55 sm:flex-row sm:justify-between">
+      <div className="mx-auto mt-10 flex max-w-7xl flex-col gap-3 border-t border-white/10 pt-6 text-[0.95rem] text-white/55 sm:flex-row sm:items-start sm:justify-between">
         <p>© 2026 Sukara</p>
-        <a href={`mailto:${site.email}`} className="hover:text-white">
-          {site.email}
-        </a>
+        <div className="flex flex-col gap-1 sm:items-end">
+          {site.emails.map((email) => (
+            <a key={email} href={`mailto:${email}`} className="hover:text-white">
+              {email}
+            </a>
+          ))}
+          <a href={site.phones[0].href} className="hover:text-white">
+            {site.phones[0].display}
+          </a>
+        </div>
       </div>
     </footer>
   );
