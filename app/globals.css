@@ -1,26 +1,111 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --sukara-red: #d7261e;
+  --sukara-ink: #2e2626;
+  --sukara-paper: #f6f3ef;
+  --sukara-white: #ffffff;
+  --sukara-muted: #5a5353;
+  --sukara-line: #e5ddd6;
+  --sukara-red-deep: #b51e18;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --text-heading: clamp(2rem, 3.4vw, 3.15rem);
+  --text-body: 1.0625rem;
+  --text-small: 0.9375rem;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-red: var(--sukara-red);
+  --color-red-deep: var(--sukara-red-deep);
+  --color-ink: var(--sukara-ink);
+  --color-paper: var(--sukara-paper);
+  --color-muted: var(--sukara-muted);
+  --color-line: var(--sukara-line);
+  --font-sans: var(--font-outfit);
+  --font-display: var(--font-fraunces);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--sukara-white);
+  color: var(--sukara-ink);
+  font-family: var(--font-outfit), sans-serif;
+  font-size: var(--text-body);
+  line-height: 1.65;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--sukara-red) 18%, white);
+  color: var(--sukara-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--sukara-red);
+  outline-offset: 3px;
+}
+
+.font-display {
+  font-family: var(--font-fraunces), serif;
+}
+
+.section-heading {
+  font-family: var(--font-fraunces), serif;
+  font-size: var(--text-heading);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+}
+
+.body-copy {
+  max-width: 65ch;
+  font-size: var(--text-body);
+  color: var(--sukara-muted);
+}
+
+.small-copy {
+  font-size: var(--text-small);
+  line-height: 1.55;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 220ms var(--ease-out);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+.thread-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--sukara-red) 18%,
+    var(--sukara-line) 82%,
+    transparent
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

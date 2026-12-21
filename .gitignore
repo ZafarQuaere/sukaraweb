@@ -12,6 +12,9 @@
 
 # testing
 /coverage
+/playwright-report
+/test-results
+/blob-report
 
 # next.js
 /.next/
@@ -19,23 +22,55 @@
 
 # production
 /build
+/dist
+
+# caches
+.turbo
+.cache
+.eslintcache
+.stylelintcache
+*.tsbuildinfo
 
 # misc
 .DS_Store
+Thumbs.db
 *.pem
+*.swp
+*.swo
+*~
 
-# debug
+# debug / logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+*.log
 
-# env files (can opt-in for committing if needed)
-.env*
+# env files and secrets
+.env
+.env.*
+!.env.example
+*.key
+credentials.json
 
 # vercel
 .vercel
 
 # typescript
-*.tsbuildinfo
 next-env.d.ts
+
+# IDE / editor
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.iml
+
+# OS
+.AppleDouble
+.LSOverride
+Desktop.ini
+
+# local tooling
+.cursor/
+.claude/
