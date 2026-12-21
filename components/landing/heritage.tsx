@@ -42,22 +42,30 @@ export function Heritage() {
               </svg>
             </div>
             <p className="small-copy mt-2 text-muted">
-              Our original website featured the marks of the{" "}
-              <a
-                className="text-ink underline decoration-line underline-offset-4 hover:text-red"
-                href="https://sukara.eu/images/fta_logo.jpg"
-              >
-                Foreign Trade Association (FTA)
-              </a>
-              , now known as amfori, and the{" "}
-              <a
-                className="text-ink underline decoration-line underline-offset-4 hover:text-red"
-                href="https://sukara.eu/images/bsci_logo.jpg"
-              >
-                Business Social Compliance Initiative (BSCI)
-              </a>
-              .
+              Our original website featured the marks of the Foreign Trade
+              Association (FTA), now known as amfori, and the Business Social
+              Compliance Initiative (BSCI).
             </p>
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              <figure className="flex min-h-[7.5rem] items-center justify-center rounded-[1.1rem] bg-white px-4 py-4">
+                <Image
+                  src="/brand/fta-logo.png"
+                  alt="Foreign Trade Association (FTA)"
+                  width={402}
+                  height={178}
+                  className="h-16 w-auto max-w-full object-contain sm:h-[4.5rem]"
+                />
+              </figure>
+              <figure className="flex min-h-[7.5rem] items-center justify-center rounded-[1.1rem] bg-white px-4 py-4">
+                <Image
+                  src="/brand/bsci-logo.png"
+                  alt="Business Social Compliance Initiative (BSCI), an initiative of the Foreign Trade Association"
+                  width={654}
+                  height={190}
+                  className="h-14 w-auto max-w-full object-contain sm:h-16"
+                />
+              </figure>
+            </div>
           </div>
         </Reveal>
         <Reveal className="lg:col-span-6">

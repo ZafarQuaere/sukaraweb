@@ -9,7 +9,7 @@ This landing page uses only durable, source-backed facts. Historical scale, clie
 - Capabilities: design and collection development, fabric sourcing, sampling, cut-and-sew production, computerized embroidery, wash and finish, and garment inspection. Sources: [Design](https://sukara.eu/design_development.html), [Sourcing](https://sukara.eu/sourcing.html), [Manufacturing](https://sukara.eu/manufacturing.html).
 - European-market manufacturing experience, without naming historical clients as current partners.
 - Contact details published on the live contact page: `info@sukara.eu` and Plot No. 29, DLF Industrial Area Phase 1, Faridabad, Haryana 121001. Source: [Contact](https://sukara.eu/contact_us.html). These should be reconfirmed before launch.
-- The [original Sukara homepage](https://sukara.eu/) showed the [FTA](https://sukara.eu/images/fta_logo.jpg) and [BSCI](https://sukara.eu/images/bsci_logo.jpg) marks. The Heritage section links to these as archival references. FTA [became amfori in 2018](https://www.amfori.org/news/shaping-a-future-of-sustainable-trade-the-foreign-trade-association-becomes-amfori/), and the [amfori supplier guidelines](https://www.amfori.org/uploads/2025/06/amfori-supplier-toolkit-guidelines-2024.pdf) say not to reuse the old logos.
+- The [original Sukara homepage](https://sukara.eu/) showed the FTA and BSCI marks. The Heritage section displays the supplied FTA and BSCI logos as archival references from that original site. FTA [became amfori in 2018](https://www.amfori.org/news/shaping-a-future-of-sustainable-trade-the-foreign-trade-association-becomes-amfori/).
 
 ## Intentionally omitted
 
