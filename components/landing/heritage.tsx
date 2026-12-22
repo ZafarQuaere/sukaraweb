@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Reveal } from "./reveal";
+import { ThreadDraw } from "./thread-draw";
 
 export function Heritage() {
   return (
@@ -19,36 +20,40 @@ export function Heritage() {
             the same: client satisfaction, designs that can be made well, and
             quality assurance from sample through to the full collection.
           </p>
-          <div className="mt-8 rounded-[1.4rem] border border-line bg-paper px-5 pt-4 pb-5 sm:px-6">
+          <div className="archive-card mt-8 rounded-[1.4rem] border border-line bg-paper px-5 pt-4 pb-5 sm:px-6">
             <div className="flex items-center justify-between gap-3">
               <h3 className="font-display text-xl tracking-[-0.02em]">
                 From the Sukara archive
               </h3>
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 204 130"
-                className="h-12 w-20 shrink-0 text-red sm:h-16 sm:w-28"
-                fill="none"
-                stroke="currentColor"
-                strokeLinecap="round"
-              >
-                <path
-                  d="M8 40C14 17 26 6 36 11c17 9 2 54 27 79 25 25 86 31 119 11 19-11 20-20 1-27"
-                  strokeWidth="3"
-                />
-                <path
-                  d="M16 42c7-21 17-28 25-24 13 8 1 50 26 73 25 23 84 27 116 9 16-9 13-15-3-21"
-                  strokeWidth="1.8"
-                  opacity=".72"
-                />
-              </svg>
+              <ThreadDraw>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 204 130"
+                  className="h-12 w-20 shrink-0 text-red sm:h-16 sm:w-28"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                >
+                  <path
+                    d="M8 40C14 17 26 6 36 11c17 9 2 54 27 79 25 25 86 31 119 11 19-11 20-20 1-27"
+                    pathLength="1"
+                    strokeWidth="3"
+                  />
+                  <path
+                    d="M16 42c7-21 17-28 25-24 13 8 1 50 26 73 25 23 84 27 116 9 16-9 13-15-3-21"
+                    pathLength="1"
+                    strokeWidth="1.8"
+                    opacity=".72"
+                  />
+                </svg>
+              </ThreadDraw>
             </div>
             <p className="small-copy mt-2 text-muted">
               Our original website featured the marks of the Foreign Trade
               Association (FTA), now known as amfori, and the Business Social
               Compliance Initiative (BSCI).
             </p>
-            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            <div className="archive-marks mt-5 grid gap-3 sm:grid-cols-2">
               <figure className="flex min-h-[7.5rem] items-center justify-center rounded-[1.1rem] bg-white px-4 py-4">
                 <Image
                   src="/brand/fta-logo.png"
@@ -70,14 +75,14 @@ export function Heritage() {
             </div>
           </div>
         </Reveal>
-        <Reveal className="lg:col-span-6">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[1.8rem]">
+        <Reveal variant="clip" className="lg:col-span-6">
+          <div className="fabric-frame relative aspect-[4/3] rounded-[1.8rem]">
             <Image
               src="/images/design-studio.jpg"
               alt="Daylit design studio with a muslin sample on a dress form"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
+              className="photo-settle object-cover"
             />
           </div>
         </Reveal>

@@ -100,12 +100,12 @@ export function InquiryForm() {
       </label>
       <button
         type="submit"
-        className="mt-2 inline-flex h-12 items-center justify-center rounded-full bg-red px-6 font-medium text-white transition-colors duration-200 hover:bg-red-deep"
+        className="btn-thread mt-2 inline-flex h-12 items-center justify-center rounded-full bg-red px-6 font-medium text-white transition-colors duration-200 hover:bg-red-deep"
       >
         Start a conversation
       </button>
       {sent ? (
-        <p className="small-copy text-muted" role="status">
+        <p className="form-status small-copy text-muted" role="status">
           Your email app should open with the inquiry. If it does not, write to{" "}
           <a className="text-red underline" href={`mailto:${site.email}`}>
             {site.email}

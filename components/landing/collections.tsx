@@ -23,10 +23,12 @@ export function Collections() {
             return (
               <Reveal
                 key={item.id}
+                variant="clip"
+                delay={index * 80}
                 className={wide ? "md:col-span-7" : "md:col-span-5"}
               >
-                <article className="group">
-                  <div className="relative overflow-hidden rounded-[1.6rem] bg-white">
+                <article className="collection-card group">
+                  <div className="fabric-frame relative rounded-[1.6rem] bg-white">
                     <div
                       className={`relative ${wide ? "aspect-[5/4]" : "aspect-[4/5]"}`}
                     >
@@ -35,11 +37,11 @@ export function Collections() {
                         alt={item.alt}
                         fill
                         sizes="(max-width: 768px) 100vw, 50vw"
-                        className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                        className="object-cover"
                       />
                     </div>
                   </div>
-                  <h3 className="mt-5 font-display text-[1.7rem] tracking-[-0.03em]">
+                  <h3 className="collection-title mt-5 font-display text-[1.7rem] tracking-[-0.03em]">
                     {item.title}
                   </h3>
                   <p className="body-copy mt-2">{item.copy}</p>

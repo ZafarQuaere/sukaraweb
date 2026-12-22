@@ -25,13 +25,15 @@ export function Trust() {
           </h2>
         </Reveal>
         <div className="mt-12 grid gap-10 md:grid-cols-3">
-          {points.map((point) => (
-            <Reveal key={point.title}>
+          {points.map((point, index) => (
+            <Reveal key={point.title} variant="stitch" delay={index * 90}>
               <div className="thread-rule mb-6" />
-              <h3 className="font-display text-[1.55rem] tracking-[-0.03em]">
-                {point.title}
-              </h3>
-              <p className="body-copy mt-3">{point.copy}</p>
+              <div className="stitch-copy">
+                <h3 className="font-display text-[1.55rem] tracking-[-0.03em]">
+                  {point.title}
+                </h3>
+                <p className="body-copy mt-3">{point.copy}</p>
+              </div>
             </Reveal>
           ))}
         </div>

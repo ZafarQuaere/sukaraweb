@@ -21,17 +21,20 @@ export function Capabilities() {
           {capabilities.map((item, index) => (
             <Reveal
               key={item.title}
+              variant="clip"
+              delay={index * 90}
+              slow
               className={index === 0 ? "md:col-span-2" : ""}
             >
-              <article className="overflow-hidden rounded-[1.6rem] bg-white/5">
+              <article className="capability-card group overflow-hidden rounded-[1.6rem] bg-white/5">
                 <div
-                  className={`relative ${index === 0 ? "aspect-[16/8]" : "aspect-[16/10]"}`}
+                  className={`fabric-frame relative ${index === 0 ? "aspect-[16/8]" : "aspect-[16/10]"}`}
                 >
                   <Image
                     src={item.image}
                     alt={item.alt}
                     fill
-                    sizes={index === 0 ? "100vw" : "(max-width: 768px) 100vw, 50vw"}
+                    sizes={index === 0 ? "(max-width: 1280px) 100vw, 80rem" : "(max-width: 768px) 100vw, 50vw"}
                     className="object-cover"
                   />
                 </div>

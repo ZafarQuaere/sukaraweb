@@ -1,38 +1,50 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useLayoutEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { observeInView } from "./observe-in-view";
+
+type RevealVariant = "rise" | "clip" | "stitch";
 
 type RevealProps = {
   children: ReactNode;
   className?: string;
+  variant?: RevealVariant;
+  delay?: number;
+  slow?: boolean;
 };
 
-export function Reveal({ children, className }: RevealProps) {
+export function Reveal({
+  children,
+  className,
+  variant = "rise",
+  delay = 0,
+  slow = false,
+}: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const node = ref.current;
     if (!node) return;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.16, rootMargin: "0px 0px -8% 0px" },
-    );
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      node.classList.add("is-visible");
+      return;
+    }
 
-    observer.observe(node);
-    return () => observer.disconnect();
+    node.classList.add("is-armed");
+
+    return observeInView(node, () => {
+      node.classList.add("is-visible");
+    });
   }, []);
 
   return (
     <div
       ref={ref}
-      className={`reveal${visible ? " is-visible" : ""}${className ? ` ${className}` : ""}`}
+      data-variant={variant}
+      data-slow={slow ? "true" : undefined}
+      style={{ "--reveal-delay": `${delay}ms` } as CSSProperties}
+      className={`reveal${className ? ` ${className}` : ""}`}
     >
       {children}
     </div>

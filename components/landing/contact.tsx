@@ -3,7 +3,7 @@ import { InquiryForm } from "./inquiry-form";
 import { Reveal } from "./reveal";
 
 const linkClass =
-  "text-ink underline decoration-line underline-offset-4 hover:text-red";
+  "text-ink underline decoration-line underline-offset-4 transition-colors duration-200 hover:text-red";
 
 export function Contact() {
   const factoryAddress = formatAddress(site.address);
@@ -58,7 +58,7 @@ export function Contact() {
             </div>
           </dl>
         </Reveal>
-        <Reveal className="rounded-[1.8rem] bg-paper p-6 sm:p-8 lg:col-span-7">
+        <Reveal className="rounded-[1.8rem] bg-paper p-6 sm:p-8 lg:col-span-7" delay={80}>
           <InquiryForm />
         </Reveal>
       </div>
