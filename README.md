@@ -1,6 +1,6 @@
 # Sukara public website
 
-A public landing page for Sukara, a clothing manufacturer founded in 1985. The site presents babywear, childrenswear, ladieswear, and sportswear, plus the path from design to finished garments.
+A public landing page for Sukara, a clothing manufacturer founded in 1985. The site presents babywear, childrenswear, and ladieswear, plus the path from design to finished garments.
 
 ## Run locally
 

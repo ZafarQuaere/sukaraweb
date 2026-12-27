@@ -5,7 +5,7 @@ This landing page uses facts published on Sukara’s own site. Historical scale 
 ## Used on the site
 
 - Founded in 1985 near Delhi by Rahul Juneja, starting with five tailors in a small factory. Sources: [About](https://sukara.eu/about_us.html), [History](https://sukara.eu/history.html).
-- Product focus: children’s wear, ladieswear, and sportswear. The public page also names babywear, which appears in Sukara’s own buyer materials and current export descriptions. Sources: [Manufacturing](https://sukara.eu/manufacturing.html), [Buyer FAQ](https://sukara.eu/pdf/Sukara%20-%20Frequently%20Asked%20Buyer%20Questions.pdf).
+- Product focus: babywear, childrenswear, and ladieswear. The public page also names babywear, which appears in Sukara’s own buyer materials and current export descriptions. Sources: [Manufacturing](https://sukara.eu/manufacturing.html), [Buyer FAQ](https://sukara.eu/pdf/Sukara%20-%20Frequently%20Asked%20Buyer%20Questions.pdf).
 - Capabilities: design and collection development, fabric sourcing, sampling, cut-and-sew production, computerized embroidery, wash and finish, and garment inspection. Sources: [Design](https://sukara.eu/design_development.html), [Sourcing](https://sukara.eu/sourcing.html), [Manufacturing](https://sukara.eu/manufacturing.html).
 - In-house and European designers, plus fashion stylists researching fabrics and designs. Source: [History](https://sukara.eu/history.html).
 - European-market manufacturing experience, without naming historical clients as current partners.
@@ -18,6 +18,7 @@ This landing page uses facts published on Sukara’s own site. Historical scale 
 - Named historical clients and brand names such as Narciss Sports or Viemora.
 - Claims of current audits, membership, or certification. The legacy site and a 2009 CSR document do not agree, no current BSCI audit was found, and [amfori BSCI is not a certification](https://www.amfori.org/amfori-bsci/).
 - MOQs and payment terms.
+- Sportswear. Older Sukara materials named it; the company no longer produces sportswear.
 - Unrelated businesses that share the Sukara name, including the UK loungewear label.
 
 ## Brand

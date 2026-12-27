@@ -6,7 +6,7 @@ export const site = {
   emails: ["info@sukara.eu", "info@sukara.co.uk"],
   founded: "1985",
   description:
-    "Sukara designs and manufactures babywear, childrenswear, ladieswear, and sportswear for brands that need a dependable production partner.",
+    "Sukara designs and manufactures babywear, childrenswear, and ladieswear for brands that need a dependable production partner.",
   address: {
     street: "Plot No. 29, DLF Industrial Area Phase 1",
     city: "Faridabad",
@@ -71,13 +71,6 @@ export const collections = [
     image: "/images/ladieswear.jpg",
     alt: "Cream linen blouse and midi skirt hanging on a studio rail",
   },
-  {
-    id: "sportswear",
-    title: "Sportswear",
-    copy: "Performance jackets and training pieces built for movement, recovery, and daily use.",
-    image: "/images/sportswear.jpg",
-    alt: "Charcoal technical jacket and training joggers on a studio bench",
-  },
 ] as const;
 
 export const processSteps = [
@@ -116,7 +109,7 @@ export const processSteps = [
 export const capabilities = [
   {
     title: "Woven and knit fabrics",
-    copy: "Cotton poplins, twills, voile, jersey, interlock, fleece, denim, and performance blends.",
+    copy: "Cotton poplins, twills, voile, jersey, interlock, fleece, and denim.",
     image: "/images/fabric-detail.jpg",
     alt: "Close view of cotton, rib knit, and denim fabrics with red thread",
   },

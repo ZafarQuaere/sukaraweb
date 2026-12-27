@@ -11,8 +11,8 @@ export function Heritage() {
           <p className="body-copy mt-5">
             Rahul Juneja founded Sukara in 1985 with five tailors in a small
             factory near Delhi. The company grew as a maker of fashion garments
-            for European buyers, with a lasting focus on childrenswear,
-            ladieswear, and sportswear.
+            for European buyers, with a lasting focus on babywear,
+            childrenswear, and ladieswear.
           </p>
           <p className="body-copy mt-4">
             In-house and European designers, together with fashion stylists who

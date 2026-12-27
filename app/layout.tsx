@@ -30,7 +30,6 @@ export const metadata: Metadata = {
     "babywear",
     "childrenswear",
     "ladieswear",
-    "sportswear",
     "garment manufacturing",
   ],
   openGraph: {

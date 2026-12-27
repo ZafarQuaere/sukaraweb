@@ -302,20 +302,6 @@ html.motion-ready .hero-photo {
   animation: hero-settle 900ms var(--ease-out) 60ms forwards;
 }
 
-.hero-seam {
-  pointer-events: none;
-}
-
-.hero-seam path {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-}
-
-html.motion-ready .hero-seam path {
-  stroke-dashoffset: 1;
-  animation: thread-draw 820ms var(--ease-out) 260ms forwards;
-}
-
 .nav-thread {
   position: absolute;
   bottom: -0.45rem;
@@ -502,8 +488,7 @@ section[id] {
     transition: none;
   }
 
-  .thread-draw path,
-  .hero-seam path {
+  .thread-draw path {
     stroke-dashoffset: 0;
     animation: none;
     transition: none;

@@ -7,7 +7,6 @@ const interests = [
   "Babywear",
   "Childrenswear",
   "Ladieswear",
-  "Sportswear",
   "Multiple categories",
 ];
 

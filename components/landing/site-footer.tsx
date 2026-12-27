@@ -20,7 +20,7 @@ export function SiteFooter() {
             </div>
             <p className="mt-4 max-w-sm text-[0.95rem] leading-6 text-white/70">
               Clothing manufacturer since {site.founded}. Babywear, childrenswear,
-              ladieswear, and sportswear.
+              and ladieswear.
             </p>
           </div>
           <nav className="flex flex-wrap gap-x-6 gap-y-3" aria-label="Footer">
