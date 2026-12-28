@@ -1,12 +1,13 @@
-import { Capabilities } from "@/components/landing/capabilities";
-import { Collections } from "@/components/landing/collections";
+import { Charities } from "@/components/landing/charities";
+import { Clients } from "@/components/landing/clients";
+import { Compliance } from "@/components/landing/compliance";
 import { Contact } from "@/components/landing/contact";
-import { Heritage } from "@/components/landing/heritage";
+import { Ethics } from "@/components/landing/ethics";
 import { Hero } from "@/components/landing/hero";
-import { Process } from "@/components/landing/process";
+import { Profile } from "@/components/landing/profile";
+import { Quality } from "@/components/landing/quality";
 import { SiteFooter } from "@/components/landing/site-footer";
 import { SiteHeader } from "@/components/landing/site-header";
-import { Trust } from "@/components/landing/trust";
 import { site } from "@/lib/site";
 
 const jsonLd = {
@@ -15,6 +16,7 @@ const jsonLd = {
   name: site.name,
   url: site.url,
   logo: `${site.url}/brand/logo.png`,
+  image: `${site.url}/images/sukara/og.jpg`,
   foundingDate: site.founded,
   email: site.emails,
   telephone: site.phones.map((phone) => phone.display),
@@ -48,18 +50,19 @@ export default function Home() {
       />
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:bg-white focus:px-4 focus:py-2"
       >
         Skip to content
       </a>
       <SiteHeader />
       <main id="main">
         <Hero />
-        <Collections />
-        <Process />
-        <Capabilities />
-        <Heritage />
-        <Trust />
+        <Profile />
+        <Clients />
+        <Quality />
+        <Compliance />
+        <Ethics />
+        <Charities />
         <Contact />
       </main>
       <SiteFooter />

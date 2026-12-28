@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Fraunces, Outfit } from "next/font/google";
-import Script from "next/script";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -12,6 +11,7 @@ const outfit = Outfit({
 
 const fraunces = Fraunces({
   subsets: ["latin"],
+  axes: ["opsz"],
   variable: "--font-fraunces",
   display: "swap",
 });
@@ -19,21 +19,14 @@ const fraunces = Fraunces({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Sukara | Clothing manufacturer since 1985",
+    default: site.title,
     template: "%s | Sukara",
   },
   description: site.description,
   applicationName: site.name,
-  keywords: [
-    "Sukara",
-    "clothing manufacturer",
-    "babywear",
-    "childrenswear",
-    "ladieswear",
-    "garment manufacturing",
-  ],
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Sukara | Clothing manufacturer since 1985",
+    title: site.title,
     description: site.description,
     url: site.url,
     siteName: site.name,
@@ -41,18 +34,18 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/og.jpg",
+        url: "/images/sukara/og.jpg",
         width: 1200,
         height: 630,
-        alt: "Sukara clothing manufacturer",
+        alt: "Folded fabrics in grey, orange, plum and red",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sukara | Clothing manufacturer since 1985",
+    title: site.title,
     description: site.description,
-    images: ["/images/og.jpg"],
+    images: ["/images/sukara/og.jpg"],
   },
   robots: {
     index: true,
@@ -64,13 +57,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${outfit.variable} ${fraunces.variable} h-full antialiased`}
-      suppressHydrationWarning
+      className={`${outfit.variable} ${fraunces.variable} antialiased`}
+      data-scroll-behavior="smooth"
     >
-      <body className="min-h-full bg-white text-ink">
-        <Script id="sukara-motion-ready" strategy="beforeInteractive">
-          {`try{if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-ready")}}catch(e){}`}
-        </Script>
+      <body className="bg-white text-ink">
         {children}
       </body>
     </html>

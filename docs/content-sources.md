@@ -1,28 +1,44 @@
 # Sukara public site: content sources
 
-This landing page uses facts published on Sukara’s own site. Historical scale figures remain off until the company confirms them.
+The page copy comes from the brief Sukara supplied in December 2026 and lives in [lib/site.ts](../lib/site.ts). It replaces the earlier copy drawn from the legacy sukara.eu site.
 
-## Used on the site
+## Supplied by Sukara
 
-- Founded in 1985 near Delhi by Rahul Juneja, starting with five tailors in a small factory. Sources: [About](https://sukara.eu/about_us.html), [History](https://sukara.eu/history.html).
-- Product focus: babywear, childrenswear, and ladieswear. The public page also names babywear, which appears in Sukara’s own buyer materials and current export descriptions. Sources: [Manufacturing](https://sukara.eu/manufacturing.html), [Buyer FAQ](https://sukara.eu/pdf/Sukara%20-%20Frequently%20Asked%20Buyer%20Questions.pdf).
-- Capabilities: design and collection development, fabric sourcing, sampling, cut-and-sew production, computerized embroidery, wash and finish, and garment inspection. Sources: [Design](https://sukara.eu/design_development.html), [Sourcing](https://sukara.eu/sourcing.html), [Manufacturing](https://sukara.eu/manufacturing.html).
-- In-house and European designers, plus fashion stylists researching fabrics and designs. Source: [History](https://sukara.eu/history.html).
-- European-market manufacturing experience, without naming historical clients as current partners.
-- Contact details published on the live contact page: `info@sukara.eu`, `info@sukara.co.uk`, Plot No. 29, DLF Industrial Area Phase 1, Faridabad, Haryana 121001, India phones `+91 95129 4113197`, `+91 95129 4113198`, `+91 95129 4113199`, fax `+91 129 4113989`, London operations office at 10 Mentone Mansions, 368 Fulham Road, Chelsea, London SW10 9UX, and London phone `+44 (0)20 7096 0911`. Source: [Contact](https://sukara.eu/contact_us.html). These should be reconfirmed before launch.
-- The [original Sukara homepage](https://sukara.eu/) showed the FTA and BSCI marks. The Heritage section displays the supplied FTA and BSCI logos as archival references from that original site. FTA [became amfori in 2018](https://www.amfori.org/news/shaping-a-future-of-sustainable-trade-the-foreign-trade-association-becomes-amfori/).
+- Star export house status, woven and knitted garments, since 1985.
+- 200,000 garments a month across 3 factories.
+- Clients: Gemo, El Corte Inglés, Topitop, R&B, Matalan, Triple-5.
+- Quality control, including final checks to AQL 2.5.
+- Compliance: BSCI, ICS, Sedex 4 Pillar, ZED Gold, technical audit, Star Export House.
+- Ethics commitments and the six charity descriptions.
 
-## Intentionally omitted
+Only spelling, grammar and punctuation were edited, plus short headings drawn from the same text.
 
-- Workforce, factory count, machine count, floor area, and monthly capacity. These figures date to around 2009 and were not independently verified.
-- Named historical clients and brand names such as Narciss Sports or Viemora.
-- Claims of current audits, membership, or certification. The legacy site and a 2009 CSR document do not agree, no current BSCI audit was found, and [amfori BSCI is not a certification](https://www.amfori.org/amfori-bsci/).
-- MOQs and payment terms.
-- Sportswear. Older Sukara materials named it; the company no longer produces sportswear.
-- Unrelated businesses that share the Sukara name, including the UK loungewear label.
+## BSCI and ICS
+
+The supplied compliance text lists both, while the ethics text says the factories are "currently being audited". Sukara chose to show both as "Audit in progress". Change this only when Sukara confirms the audits are complete.
+
+## Carried over from the previous site
+
+Emails, addresses, phone numbers, fax and the London office were not in the brief. They came from the [legacy contact page](https://sukara.eu/contact_us.html).
+
+## To confirm before launch
+
+- **Indian phone numbers:** `+91 95129 4113197`, `4113198` and `4113199` have two digits too many. The fax, `+91 129 4113989`, suggests the leading `95` may be an old dialling prefix.
+- **Minimum age:** the text says employees are "over 14 years old". Check the actual figure and policy.
+- **Charity figures:** some supplied descriptions look dated, such as HelpAge India's 90 million estimate.
+
+## External links (checked 28 December 2026)
+
+- `fta-eu.org`: redirects to a gambling site. Not linked. FTA [became amfori in 2018](https://www.amfori.org/news/shaping-a-future-of-sustainable-trade-the-foreign-trade-association-becomes-amfori/).
+- `servantspeople.org`: does not resolve. Not linked.
+- `hfindia.org`: placeholder page. Linked to `hemophilia.in`, the Hemophilia Federation (India) site.
+- The CRY, HelpAge India, World Vision UK and St. Stephen's Hospital links use their current https addresses.
+
+## Photos
+
+All photos come from `sukara_image/`, resized into `public/images/sukara/`. `Picture5.jpg` is left out because another brand's poster is visible, and `_DSF0656.JPG` and `_DSF0666.JPG` because the office equipment is dated. `ok.jpg` and `ok -5.jpg` are also unused.
 
 ## Brand
 
 - Primary red `#D7261E` and ink `#2E2626` come from the internal Sukara app theme tokens.
-- Wordmark and needle mark come from the supplied logo and the internal app assets. Internal admin UI was not copied.
-- The decorative red thread is a vector redraw inspired by the original website header.
+- The wordmark and needle mark come from the supplied logo. The running stitch and needle on the page are drawn to echo it.

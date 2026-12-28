@@ -8,31 +8,37 @@ type ThreadDrawProps = {
   className?: string;
 };
 
+/** Decorative wrapper that adds `is-drawn` once its thread scrolls into view. */
 export function ThreadDraw({ children, className }: ThreadDrawProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
     const node = ref.current;
     if (!node) return;
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      node.classList.add("is-drawn");
-      return;
-    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     node.classList.add("is-armed");
 
-    return observeInView(
+    let frame = 0;
+    const stop = observeInView(
       node,
       () => {
-        node.classList.add("is-drawn");
+        // Let the armed state paint first so the thread visibly draws.
+        frame = requestAnimationFrame(() => {
+          frame = requestAnimationFrame(() => node.classList.add("is-drawn"));
+        });
       },
-      { rootMargin: "0px", topRatio: 0.94 },
+      { rootMargin: "0px", topRatio: 0.9 },
     );
+
+    return () => {
+      cancelAnimationFrame(frame);
+      stop();
+    };
   }, []);
 
   return (
-    <div ref={ref} className={`thread-draw${className ? ` ${className}` : ""}`}>
+    <div ref={ref} aria-hidden="true" className={className}>
       {children}
     </div>
   );

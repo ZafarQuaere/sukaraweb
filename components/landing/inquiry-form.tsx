@@ -1,14 +1,9 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { useState, type FormEvent } from "react";
 import { site } from "@/lib/site";
 
-const interests = [
-  "Babywear",
-  "Childrenswear",
-  "Ladieswear",
-  "Multiple categories",
-];
+const interests = ["Childrenswear", "Ladieswear", "Both"];
 
 export function InquiryForm() {
   const [sent, setSent] = useState(false);
@@ -16,21 +11,19 @@ export function InquiryForm() {
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    const name = String(data.get("name") ?? "").trim();
-    const company = String(data.get("company") ?? "").trim();
-    const email = String(data.get("email") ?? "").trim();
-    const interest = String(data.get("interest") ?? "").trim();
-    const message = String(data.get("message") ?? "").trim();
+    const value = (name: string) => String(data.get(name) ?? "").trim();
 
-    const subject = encodeURIComponent(`Sukara inquiry from ${company || name}`);
+    const subject = encodeURIComponent(
+      `Sukara inquiry from ${value("company") || value("name")}`,
+    );
     const body = encodeURIComponent(
       [
-        `Name: ${name}`,
-        `Company: ${company}`,
-        `Email: ${email}`,
-        `Interest: ${interest}`,
+        `Name: ${value("name")}`,
+        `Company: ${value("company")}`,
+        `Email: ${value("email")}`,
+        `Interest: ${value("interest")}`,
         "",
-        message,
+        value("message"),
       ].join("\n"),
     );
 
@@ -39,79 +32,63 @@ export function InquiryForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-4">
-      <div className="grid gap-4 sm:grid-cols-2">
-        <label className="grid gap-2 text-[0.95rem]">
+    <form onSubmit={onSubmit} className="grid gap-8">
+      <div className="grid gap-8 sm:grid-cols-2">
+        <label className="small-copy text-muted">
           Full name
-          <input
-            required
-            name="name"
-            autoComplete="name"
-            className="h-12 rounded-2xl border border-line bg-white px-4 text-ink outline-none transition-[border-color] duration-200 focus:border-red"
-          />
+          <input required name="name" autoComplete="name" className="field text-[1.0625rem]" />
         </label>
-        <label className="grid gap-2 text-[0.95rem]">
+        <label className="small-copy text-muted">
           Company
           <input
             required
             name="company"
             autoComplete="organization"
-            className="h-12 rounded-2xl border border-line bg-white px-4 text-ink outline-none transition-[border-color] duration-200 focus:border-red"
+            className="field text-[1.0625rem]"
           />
         </label>
-      </div>
-      <label className="grid gap-2 text-[0.95rem]">
-        Work email
-        <input
-          required
-          type="email"
-          name="email"
-          autoComplete="email"
-          className="h-12 rounded-2xl border border-line bg-white px-4 text-ink outline-none transition-[border-color] duration-200 focus:border-red"
-        />
-      </label>
-      <label className="grid gap-2 text-[0.95rem]">
-        Interest
-        <select
-          required
-          name="interest"
-          defaultValue=""
-          className="h-12 rounded-2xl border border-line bg-white px-4 text-ink outline-none transition-[border-color] duration-200 focus:border-red"
-        >
-          <option value="" disabled>
-            Select a category
-          </option>
-          {interests.map((interest) => (
-            <option key={interest} value={interest}>
-              {interest}
+        <label className="small-copy text-muted">
+          Work email
+          <input
+            required
+            type="email"
+            name="email"
+            autoComplete="email"
+            className="field text-[1.0625rem]"
+          />
+        </label>
+        <label className="small-copy text-muted">
+          Interest
+          <select required name="interest" defaultValue="" className="field text-[1.0625rem]">
+            <option value="" disabled>
+              Select a category
             </option>
-          ))}
-        </select>
-      </label>
-      <label className="grid gap-2 text-[0.95rem]">
+            {interests.map((interest) => (
+              <option key={interest} value={interest}>
+                {interest}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <label className="small-copy text-muted">
         Message
-        <textarea
-          required
-          name="message"
-          rows={5}
-          className="rounded-2xl border border-line bg-white px-4 py-3 text-ink outline-none transition-[border-color] duration-200 focus:border-red"
-        />
+        <textarea required name="message" rows={5} className="field text-[1.0625rem]" />
       </label>
-      <button
-        type="submit"
-        className="btn-thread mt-2 inline-flex h-12 items-center justify-center rounded-full bg-red px-6 font-medium text-white transition-colors duration-200 hover:bg-red-deep"
-      >
-        Start a conversation
+      <button type="submit" className="button button-primary sm:justify-self-start">
+        Send by email
       </button>
-      {sent ? (
-        <p className="form-status small-copy text-muted" role="status">
-          Your email app should open with the inquiry. If it does not, write to{" "}
-          <a className="text-red underline" href={`mailto:${site.email}`}>
-            {site.email}
-          </a>
-          .
-        </p>
-      ) : null}
+      <p className="small-copy text-muted" role="status">
+        {sent ? (
+          <>
+            Your email app should open with the inquiry. If it does not, write to{" "}
+            <a className="text-link text-ink" href={`mailto:${site.email}`}>
+              {site.email}
+            </a>
+            .
+          </>
+        ) : null}
+      </p>
     </form>
   );
 }
